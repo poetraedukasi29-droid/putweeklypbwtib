@@ -6,7 +6,6 @@
     <div class="container mt-4 mb-4">
         <h3>Tambah Data Mahasiswa</h3>
     </div>
-
     <div class="card" style="max-width: 520px">
         <div class="card-body">
             <div class="row">            

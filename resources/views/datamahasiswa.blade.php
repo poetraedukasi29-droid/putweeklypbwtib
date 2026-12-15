@@ -40,8 +40,8 @@
                         <td>{{ $data->nohp }}</td>
                         <td>{{ $data->foto }}</td>
                         <td>
-                            <button type="button" class="btn-outline theme-primary">Edit</button>
-                            <button type="button" class="btn-outline theme-danger">Hapus</button>
+                            <a href="/tampildata/{{ $data->id }}" type="button" class="btn-outline theme-primary">Edit</a>
+                            <a href="/hapusdata/{{ $data->id }}" type="button" class="btn-outline theme-danger" onclick="return confirm('Yakin?')">Hapus</a>
                         </td>
                     </tr>
                 @endforeach

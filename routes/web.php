@@ -32,6 +32,11 @@ Route::get('/berita', [BeritaController::class, 'tampilBerita']);
 Route::get('/berita/{slug}', [BeritaController::class,'getBerita']);
 
 Route::get('/mahasiswa',[MahasiswaController::class, 'index'])->name('mahasiswa');
+//insert
 Route::get('/tambahmahasiswa',[MahasiswaController::class, 'tambahmahasiswa'])->name('tambahmahasiswa');
 Route::POST('/insertmahasiswa',[MahasiswaController::class, 'insertmahasiswa'])->name('insertmahasiswa');
-
+//edit
+Route::get('/tampildata/{id}',[MahasiswaController::class, 'getMahasiswa'])->name('tampildata');
+Route::POST('/editdata/{id}',[MahasiswaController::class, 'editdata'])->name('editdata');
+//hapus
+Route::get('/hapusdata/{id}',[MahasiswaController::class, 'hapusdata'])->name('hapusdata');
