@@ -7,11 +7,16 @@ use Illuminate\Http\Request;
 
 class MahasiswaController extends Controller
 {
-    public static function index()
+    public function index(Request $request)
     {
-        $datas = Mahasiswa::all();
+        $search = $request->input('search');
+        $datas = Mahasiswa::when($search, function($query, $search)
+        {
+            return $query-> where('nama', 'like', "%{$search}%")->orWhere('nim', 'like',"%{$search}%")
+                              ->orWhere('nohp', 'like',"%{$search}%")->orWhere('prodi', 'like',"%{$search}%");
+        })->latest()->paginate(5)->withQueryString();
 
-        return view('datamahasiswa',compact('datas'));
+        return view('datamahasiswa',compact('datas', 'search'));
     }
 
     public function tambahmahasiswa()
@@ -21,13 +26,39 @@ class MahasiswaController extends Controller
 
     public function insertmahasiswa(Request $request)
     {
-        Mahasiswa::create($request->all());
+        $input = $request -> except('foto');
+
+        if($request -> hasFile('foto'))
+        {
+            $file = $request -> file ('foto');
+            $namaFile = time(). '_' . $file->getClientOriginalName();
+            $file->move(public_path('images'), $namaFile);
+            $input['foto'] = $namaFile;
+        }
+        Mahasiswa::create($input);
         return redirect()->route('mahasiswa')->with('success', 'Data Berhasil Ditambahkan');
     }
 
-    public function getMahasiswa($id)
+    public function getMahasiswa($id, Request $request)
     {
-        $data = Mahasiswa::findOrFail($id);
+        $data = Mahasiswa::findOrFail($id,);
+
+        $input = $request -> except('foto');
+
+        if($request -> hasFile('foto'))
+        {
+            if($data->foto && File::exists(public_path('images/'. $data-> foto)))
+            {
+                File::delete(public_path('images/'. $data->foto));
+            }
+            $file = $request -> file ('foto');
+            $namaFile = time(). '_' . $file->getClientOriginalName();
+            $file->move(public_path('images'), $namaFile);
+            $input['foto'] = $namaFile;
+        }
+        $data->update($input);
+
+
         return view('tampildata', compact('data'));
     }
 

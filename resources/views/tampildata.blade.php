@@ -32,7 +32,7 @@
                         </div>
                         <div class="mb-3">
                             <label for="foto" class="form-label">Foto</label>
-                            <input type="text" class="form-control" id="foto" name="foto" value="{{ $data->foto }}">
+                            <input type="file" accept="images/*" class="form-control" id="foto" name="foto" value="{{ $data->foto }}">
                         </div>
                         <button type="submit" class="btn-solid theme-primary">Submit</button>
                         <a href="/mahasiswa" type="submit" class="btn-solid theme-secondary">Cancel</a>
