@@ -5,5 +5,5 @@
     <p>Nama : {{ $name }}</p>
     <p>NIM  : {{ $nim }}</p>
     <p>Prodi  : {{ $prodi }}</p>
-    <img src="images/{{ $gambar }}" width="200px" alt="img">
+    <img src="{{ asset('images/bagus.jpg' . $gambar) }}" width="200px" alt="Foto Profile">
 @endsection
